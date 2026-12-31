@@ -4,6 +4,7 @@ Common helpers for filesystems.
 
 from contextlib import contextmanager
 from fnmatch import fnmatch
+from typing import TYPE_CHECKING
 import stat
 
 from pyrsistent import pset
@@ -11,8 +12,13 @@ import attr
 
 from filesystems import Path, exceptions
 
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
-def _realpath(fs, path, seen=pset()):
+    from pyrsistent import PSet
+
+
+def _realpath(fs, path, seen: "PSet[Path]" = pset()):
     """
     The realpath of the given path.
 
@@ -22,20 +28,29 @@ def _realpath(fs, path, seen=pset()):
         loops, but we do, following the behavior of GNU ``realpath(1)``!
     """
     real = Path.root()
-    for segment in path.segments:
-        current = real / segment
-        seen = seen.add(current)
-        while True:
+    pending: list[tuple[Iterator[str | bytes], PSet[Path]]] = [
+        (iter(path.segments), seen),
+    ]
+    while pending:
+        segments, active = pending.pop()
+        for segment in segments:
+            current = real / segment
             try:
-                current = fs.readlink(current)
+                target = fs.readlink(current)
             except (exceptions.FileNotFound, exceptions.NotASymlink):
-                break
-            else:
-                current = current.relative_to(real)
-                if current in seen:
-                    raise exceptions.SymbolicLoop(path)
-                current = fs.realpath(current, seen=seen)
-        real = current
+                real = current
+                continue
+
+            if current in active:
+                raise exceptions.SymbolicLoop(path)
+
+            # Resolve the target before resuming the unconsumed suffix.
+            # A link is only active while its own target is being resolved.
+            target = target.relative_to(real)
+            pending.append((segments, active))
+            pending.append((iter(target.segments), active.add(current)))
+            real = Path.root()
+            break
     return real
 
 
