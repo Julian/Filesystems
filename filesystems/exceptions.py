@@ -29,7 +29,7 @@ class _FileSystemError(Exception):
     def __str__(self):
         if self.value is None:
             return self.message
-        return f"{self.message}: {self.value}"
+        return f"{self.message}: {self.value!r}"
 
 
 class FileNotFound(_FileSystemError):

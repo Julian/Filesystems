@@ -60,7 +60,9 @@ class _NonExistingFileMixin:
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOENT) + ": " + str(tempdir / "does not exist"),
+            os.strerror(errno.ENOENT)
+            + ": "
+            + repr(tempdir / "does not exist"),
         )
 
 
@@ -78,7 +80,7 @@ class TestFS(_NonExistingFileMixin):
             (
                 os.strerror(errno.ENOENT)
                 + ": "
-                + str(tempdir.descendant("unittesting", "file"))
+                + repr(tempdir.descendant("unittesting", "file"))
             ),
         )
 
@@ -92,7 +94,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EISDIR) + ": " + str(tempdir),
+            os.strerror(errno.EISDIR) + ": " + repr(tempdir),
         )
 
     def test_open_append_binary_and_native_non_existing_file(self):
@@ -136,7 +138,7 @@ class TestFS(_NonExistingFileMixin):
             (
                 os.strerror(errno.ENOENT)
                 + ": "
-                + str(tempdir.descendant("unittesting", "file"))
+                + repr(tempdir.descendant("unittesting", "file"))
             ),
         )
 
@@ -164,7 +166,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            (os.strerror(errno.EEXIST) + ": " + str(tempdir / "unittesting")),
+            (os.strerror(errno.EEXIST) + ": " + repr(tempdir / "unittesting")),
         )
 
     def test_create_file_existing_directory(self):
@@ -179,7 +181,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            (os.strerror(errno.EEXIST) + ": " + str(tempdir / "unittesting")),
+            (os.strerror(errno.EEXIST) + ": " + repr(tempdir / "unittesting")),
         )
 
     def test_create_file_existing_link(self):
@@ -195,7 +197,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(to),
+            os.strerror(errno.EEXIST) + ": " + repr(to),
         )
 
     def test_get_contents(self):
@@ -428,7 +430,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(to),
+            os.strerror(errno.EEXIST) + ": " + repr(to),
         )
 
     def test_link_existing_file(self):
@@ -445,7 +447,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(to),
+            os.strerror(errno.EEXIST) + ": " + repr(to),
         )
 
     def test_link_existing_directory(self):
@@ -462,7 +464,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(to),
+            os.strerror(errno.EEXIST) + ": " + repr(to),
         )
 
     def test_link_nonexistant(self):
@@ -535,7 +537,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTDIR) + ": " + str(not_a_dir),
+            os.strerror(errno.ENOTDIR) + ": " + repr(not_a_dir),
         )
 
     def test_read_from_link(self):
@@ -592,7 +594,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOENT) + ": " + str(orphan.parent()),
+            os.strerror(errno.ENOENT) + ": " + repr(orphan.parent()),
         )
 
     def test_realpath(self):
@@ -810,7 +812,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOENT) + ": " + str(directory.parent()),
+            os.strerror(errno.ENOENT) + ": " + repr(directory.parent()),
         )
 
     def test_create_deep_directory_with_parents(self):
@@ -848,7 +850,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOENT) + ": " + str(directory.parent()),
+            os.strerror(errno.ENOENT) + ": " + repr(directory.parent()),
         )
 
     def test_create_deep_directory_with_parents_allow_existing(self):
@@ -890,7 +892,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(directory),
+            os.strerror(errno.EEXIST) + ": " + repr(directory),
         )
 
     def test_create_existing_directory_with_parents(self):
@@ -907,7 +909,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(directory),
+            os.strerror(errno.EEXIST) + ": " + repr(directory),
         )
 
     def test_create_existing_directory_allow_existing(self):
@@ -969,7 +971,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(not_a_dir),
+            os.strerror(errno.EEXIST) + ": " + repr(not_a_dir),
         )
 
     def test_create_existing_directory_from_file_with_parents(self):
@@ -985,7 +987,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(not_a_dir),
+            os.strerror(errno.EEXIST) + ": " + repr(not_a_dir),
         )
 
     def test_create_existing_directory_from_file_allow_existing(self):
@@ -1001,7 +1003,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(not_a_dir),
+            os.strerror(errno.EEXIST) + ": " + repr(not_a_dir),
         )
 
     def test_create_existing_directory_from_file_with_parents_allow_existing(
@@ -1023,7 +1025,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(not_a_dir),
+            os.strerror(errno.EEXIST) + ": " + repr(not_a_dir),
         )
 
     def test_create_existing_directory_from_file_child(self):
@@ -1039,7 +1041,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTDIR) + ": " + str(not_a_dir),
+            os.strerror(errno.ENOTDIR) + ": " + repr(not_a_dir),
         )
 
     def test_create_existing_directory_from_file_child_with_parents(self):
@@ -1058,7 +1060,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTDIR) + ": " + str(not_a_dir),
+            os.strerror(errno.ENOTDIR) + ": " + repr(not_a_dir),
         )
 
     def test_create_existing_directory_from_file_child_allow_existing(self):
@@ -1077,7 +1079,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTDIR) + ": " + str(not_a_dir),
+            os.strerror(errno.ENOTDIR) + ": " + repr(not_a_dir),
         )
 
     def test_create_existing_directory_from_file_child_with_parents_allow_existing(  # noqa: E501
@@ -1099,7 +1101,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTDIR) + ": " + str(not_a_dir),
+            os.strerror(errno.ENOTDIR) + ": " + repr(not_a_dir),
         )
 
     def test_create_existing_directory_from_link(self):
@@ -1115,7 +1117,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(link),
+            os.strerror(errno.EEXIST) + ": " + repr(link),
         )
 
     def test_create_existing_directory_from_link_with_parents(self):
@@ -1131,7 +1133,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(link),
+            os.strerror(errno.EEXIST) + ": " + repr(link),
         )
 
     # TODO: cover links to all of:
@@ -1208,7 +1210,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(link),
+            os.strerror(errno.EEXIST) + ": " + repr(link),
         )
 
     def test_create_existing_directory_from_file_link_with_parents_allow_existing(  # noqa: E501
@@ -1232,7 +1234,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EEXIST) + ": " + str(link),
+            os.strerror(errno.EEXIST) + ": " + repr(link),
         )
 
     def test_create_directory_parent_does_not_exist(self):
@@ -1250,7 +1252,7 @@ class TestFS(_NonExistingFileMixin):
         # traversal, so just stick with the parent for now.
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOENT) + ": " + str(directory.parent()),
+            os.strerror(errno.ENOENT) + ": " + repr(directory.parent()),
         )
 
     def test_create_directory_returns_the_new_directory(self):
@@ -1339,7 +1341,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTEMPTY) + ": " + str(nonempty),
+            os.strerror(errno.ENOTEMPTY) + ": " + repr(nonempty),
         )
 
     def test_remove_empty_directory_but_its_a_file(self):
@@ -1356,7 +1358,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTDIR) + ": " + str(child),
+            os.strerror(errno.ENOTDIR) + ": " + repr(child),
         )
 
     def test_remove_empty_directory_but_its_a_link(self):
@@ -1377,7 +1379,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTDIR) + ": " + str(link),
+            os.strerror(errno.ENOTDIR) + ": " + repr(link),
         )
 
     def test_remove_on_file(self):
@@ -1420,7 +1422,7 @@ class TestFS(_NonExistingFileMixin):
             (
                 os.strerror(exceptions._UnlinkNonFileError.errno)
                 + ": "
-                + str(child)
+                + repr(child)
             ),
         )
 
@@ -1441,7 +1443,7 @@ class TestFS(_NonExistingFileMixin):
             (
                 os.strerror(exceptions._UnlinkNonFileError.errno)
                 + ": "
-                + str(child)
+                + repr(child)
             ),
         )
 
@@ -1458,7 +1460,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOENT) + ": " + str(child),
+            os.strerror(errno.ENOENT) + ": " + repr(child),
         )
 
     def test_non_existing_file_types(self):
@@ -1548,7 +1550,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.ENOTDIR) + ": " + str(not_a_dir),
+            os.strerror(errno.ENOTDIR) + ": " + repr(not_a_dir),
         )
 
     def test_touch(self):
@@ -1656,7 +1658,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EINVAL) + ": " + str(child),
+            os.strerror(errno.EINVAL) + ": " + repr(child),
         )
 
     def test_readlink_directory(self):
@@ -1669,7 +1671,7 @@ class TestFS(_NonExistingFileMixin):
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(errno.EINVAL) + ": " + str(tempdir),
+            os.strerror(errno.EINVAL) + ": " + repr(tempdir),
         )
 
     def test_readlink_relative(self):
@@ -2011,7 +2013,7 @@ class NonExistentChildMixin:
 
         self.assertEqual(
             str(e.exception),
-            os.strerror(self.Exception.errno) + ": " + str(path),
+            os.strerror(self.Exception.errno) + ": " + repr(path),
         )
 
     def test_exists(self):
@@ -2146,8 +2148,8 @@ class SymbolicLoopMixin(_SymbolicLoopMixin):
         # We'd really like the first one, but on a real native FS, looking for
         # it would be a race condition, so we allow the latter.
         acceptable = {
-            os.strerror(errno.ELOOP) + ": " + str(loop),
-            os.strerror(errno.ELOOP) + ": " + str(loop / "child"),
+            os.strerror(errno.ELOOP) + ": " + repr(loop),
+            os.strerror(errno.ELOOP) + ": " + repr(loop / "child"),
         }
 
         self.assertIn(str(e.exception), acceptable)
@@ -2166,8 +2168,8 @@ class SymbolicLoopMixin(_SymbolicLoopMixin):
         # We'd really like the first one, but on a real native FS, looking for
         # it would be a race condition, so we allow the latter.
         acceptable = {
-            os.strerror(errno.ELOOP) + ": " + str(loop),
-            os.strerror(errno.ELOOP) + ": " + str(loop / "child"),
+            os.strerror(errno.ELOOP) + ": " + repr(loop),
+            os.strerror(errno.ELOOP) + ": " + repr(loop / "child"),
         }
 
         self.assertIn(str(e.exception), acceptable)
@@ -2186,8 +2188,8 @@ class SymbolicLoopMixin(_SymbolicLoopMixin):
         # We'd really like the first one, but on a real native FS, looking for
         # it would be a race condition, so we allow the latter.
         acceptable = {
-            os.strerror(errno.ELOOP) + ": " + str(loop),
-            os.strerror(errno.ELOOP) + ": " + str(loop / "child"),
+            os.strerror(errno.ELOOP) + ": " + repr(loop),
+            os.strerror(errno.ELOOP) + ": " + repr(loop / "child"),
         }
 
         self.assertIn(str(e.exception), acceptable)
@@ -2206,8 +2208,8 @@ class SymbolicLoopMixin(_SymbolicLoopMixin):
         # We'd really like the first one, but on a real native FS, looking for
         # it would be a race condition, so we allow the latter.
         acceptable = {
-            os.strerror(errno.ELOOP) + ": " + str(loop),
-            os.strerror(errno.ELOOP) + ": " + str(loop / "child"),
+            os.strerror(errno.ELOOP) + ": " + repr(loop),
+            os.strerror(errno.ELOOP) + ": " + repr(loop / "child"),
         }
 
         self.assertIn(str(e.exception), acceptable)
@@ -2226,8 +2228,8 @@ class SymbolicLoopMixin(_SymbolicLoopMixin):
         # We'd really like the first one, but on a real native FS, looking for
         # it would be a race condition, so we allow the latter.
         acceptable = {
-            os.strerror(errno.ELOOP) + ": " + str(loop),
-            os.strerror(errno.ELOOP) + ": " + str(loop / "child"),
+            os.strerror(errno.ELOOP) + ": " + repr(loop),
+            os.strerror(errno.ELOOP) + ": " + repr(loop / "child"),
         }
 
         self.assertIn(str(e.exception), acceptable)
@@ -2246,11 +2248,11 @@ class SymbolicLoopMixin(_SymbolicLoopMixin):
         # We'd really like the first one, but on a real native FS, looking for
         # it would be a race condition, so we allow the latter.
         acceptable = {
-            os.strerror(errno.ELOOP) + ": " + str(loop),
-            os.strerror(errno.ELOOP) + ": " + str(loop / "child"),
+            os.strerror(errno.ELOOP) + ": " + repr(loop),
+            os.strerror(errno.ELOOP) + ": " + repr(loop / "child"),
             os.strerror(errno.ELOOP)
             + ": "
-            + str(
+            + repr(
                 loop.descendant("child", "path"),
             ),
         }
@@ -2280,11 +2282,11 @@ class SymbolicLoopMixin(_SymbolicLoopMixin):
         # We'd really like the first one, but on a real native FS, looking for
         # it would be a race condition, so we allow the latter.
         acceptable = {
-            os.strerror(errno.ELOOP) + ": " + str(loop),
-            os.strerror(errno.ELOOP) + ": " + str(loop / "child"),
+            os.strerror(errno.ELOOP) + ": " + repr(loop),
+            os.strerror(errno.ELOOP) + ": " + repr(loop / "child"),
             os.strerror(errno.ELOOP)
             + ": "
-            + str(
+            + repr(
                 loop.descendant("child", "path"),
             ),
         }
@@ -2314,11 +2316,11 @@ class SymbolicLoopMixin(_SymbolicLoopMixin):
         # We'd really like the first one, but on a real native FS, looking for
         # it would be a race condition, so we allow the latter.
         acceptable = {
-            os.strerror(errno.ELOOP) + ": " + str(loop),
-            os.strerror(errno.ELOOP) + ": " + str(loop / "child"),
+            os.strerror(errno.ELOOP) + ": " + repr(loop),
+            os.strerror(errno.ELOOP) + ": " + repr(loop / "child"),
             os.strerror(errno.ELOOP)
             + ": "
-            + str(
+            + repr(
                 loop.descendant("child", "path"),
             ),
         }
